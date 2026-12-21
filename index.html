@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وَصْل | نموذج تحديث وتسجيل بيانات الطالب</title>
+<meta name="description" content="بوابة دخول عربية موحّدة: تسجيل دخول وإنشاء حساب بالبريد الإلكتروني فقط، دون أي تحقق من رقم الهوية.">
+<meta name="theme-color" content="#8a6420">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ====== مكتبة أيقونات SVG (خط واحد متسق) ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3l18 18"/><path d="M10.6 6.2A10 10 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17.5 17.5 0 0 1-3.1 3.6M6.7 7A16.7 16.7 0 0 0 2.5 12S6 18.5 12 18.5c1.2 0 2.3-.3 3.2-.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12.5l5 5L20 6.5"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7.5V13"/><path d="M12 16.2h.01"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8h.01"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l7 2.5V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.5Z"/><path d="M9 11.6l2.1 2.1L15.3 9.5"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.8 13.2 19.5 4.5"/><path d="M16 8l3 3"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.3 7.5-5.3s6.1 1.7 7.5 5.3"/>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.5 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.5"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M9 7V4h6v3"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#mainContent">تخطَّ إلى المحتوى الرئيسي</a>
+
+<!-- ============================================================ -->
+<!-- ====================  واجهة المصادقة  ===================== -->
+<!-- ============================================================ -->
+<div id="authView">
+  <main id="mainContent" class="container auth-container" tabindex="-1">
+    <h1 class="sr-only">منصة وَصْل: نموذج تحديث وتسجيل بيانات الطالب</h1>
+
+    <header class="page-header">
+      <img class="site-logo" src="assets/logo.jpg" alt="شعار شركة وارفة العلم الأهلية" width="220" height="220">
+      <p class="page-title" aria-hidden="true">بوابة تسجيل بيانات الطلاب</p>
+      <p class="page-sub">املأ بيانات الطالب وولي الأمر لإنشاء حسابك والوصول إلى لوحة التحكّم.</p>
+    </header>
+
+    <!-- شريط الخطوات: مستوحى من نموذج مدارس العمرية، دون خطوة التحقق من الهوية -->
+    <nav class="steps" aria-label="خطوات الاستخدام">
+      <div class="step-item is-active" id="stepMainForm">
+        <span class="step-num" aria-hidden="true"><span class="step-num-value">1</span><svg class="step-check" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="step-label">نموذج بيانات الطالب</span>
+      </div>
+      <div class="step-item" id="stepMainDash">
+        <span class="step-num" aria-hidden="true"><span class="step-num-value">2</span><svg class="step-check" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="step-label">لوحة التحكم</span>
+      </div>
+    </nav>
+
+    <section class="card" aria-label="نموذج تحديث وتسجيل بيانات الطالب">
+
+      <!-- ===== إنشاء حساب ===== -->
+      <section id="panelRegister">
+        <h2 class="card-title">نموذج تحديث وتسجيل بيانات الطالب</h2>
+        <p class="card-hint">املأ بيانات الطالب وولي الأمر، ثم اضغط «تسجيل البيانات» للوصول إلى لوحة التحكّم.</p>
+
+        <div class="alert alert-error" id="registerAlert" role="alert" hidden>
+          <svg class="alert-icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div><strong id="registerAlertTitle"></strong><p id="registerAlertText"></p></div>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <h3 class="section-title">بيانات الطالب</h3>
+
+          <div class="field">
+            <label for="stuName">اسم الطالب</label>
+            <input type="text" id="stuName" placeholder="مثال: نورة محمد العتيبي" aria-describedby="errStuName">
+            <p class="field-error" id="errStuName" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field">
+            <label for="stuId">رقم هوية الطالبة</label>
+            <input type="text" id="stuId" class="num-field" dir="ltr" inputmode="numeric" maxlength="11"
+                   placeholder="10 أرقام" aria-describedby="errStuId stuIdHint">
+            <p class="field-hint" id="stuIdHint">أدخل 10 أرقام (تُحوَّل الأرقام العربية تلقائيًا إلى إنجليزية).</p>
+            <p class="field-error" id="errStuId" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field">
+            <label for="stuDob">تاريخ ميلاد الطالب</label>
+            <input type="date" id="stuDob" aria-describedby="errStuDob">
+            <p class="field-error" id="errStuDob" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field">
+            <label for="stuGrade">الصف</label>
+            <select id="stuGrade" aria-describedby="errStuGrade">
+              <option value="" selected>اختر الصف</option>
+              <optgroup label="الروضة">
+                <option value="الروضة — المستوى الأول">المستوى الأول</option>
+                <option value="الروضة — المستوى الثاني">المستوى الثاني</option>
+                <option value="الروضة — المستوى الثالث">المستوى الثالث</option>
+              </optgroup>
+              <optgroup label="المرحلة الابتدائية">
+                <option value="الأول الابتدائي">الأول الابتدائي</option>
+                <option value="الثاني الابتدائي">الثاني الابتدائي</option>
+                <option value="الثالث الابتدائي">الثالث الابتدائي</option>
+                <option value="الرابع الابتدائي">الرابع الابتدائي</option>
+                <option value="الخامس الابتدائي">الخامس الابتدائي</option>
+                <option value="السادس الابتدائي">السادس الابتدائي</option>
+              </optgroup>
+              <optgroup label="المرحلة المتوسطة">
+                <option value="الأول المتوسط">الأول المتوسط</option>
+                <option value="الثاني المتوسط">الثاني المتوسط</option>
+                <option value="الثالث المتوسط">الثالث المتوسط</option>
+              </optgroup>
+              <optgroup label="المرحلة الثانوية">
+                <option value="الأول الثانوي">الأول الثانوي</option>
+                <option value="الثاني الثانوي">الثاني الثانوي</option>
+                <option value="الثالث الثانوي">الثالث الثانوي</option>
+              </optgroup>
+            </select>
+            <p class="field-error" id="errStuGrade" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <h3 class="section-title">بيانات ولي الأمر</h3>
+
+          <div class="field">
+            <label for="guaName">اسم ولي الأمر</label>
+            <input type="text" id="guaName" placeholder="مثال: محمد العتيبي" aria-describedby="errGuaName">
+            <p class="field-error" id="errGuaName" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field">
+            <label for="guaId">رقم هوية ولي الأمر</label>
+            <input type="text" id="guaId" class="num-field" dir="ltr" inputmode="numeric" maxlength="11"
+                   placeholder="10 أرقام" aria-describedby="errGuaId guaIdHint">
+            <p class="field-hint" id="guaIdHint">أدخل 10 أرقام (تُحوَّل الأرقام العربية تلقائيًا إلى إنجليزية).</p>
+            <p class="field-error" id="errGuaId" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field">
+            <label for="guaDob">تاريخ ميلاد ولي الأمر</label>
+            <input type="date" id="guaDob" aria-describedby="errGuaDob">
+            <p class="field-error" id="errGuaDob" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field">
+            <label for="guaEmail">البريد الإلكتروني لولي الأمر</label>
+            <input type="email" id="guaEmail" dir="ltr" autocomplete="email" inputmode="email"
+                   placeholder="name@example.com" aria-describedby="errGuaEmail">
+            <p class="field-error" id="errGuaEmail" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field">
+            <label for="guaPhone">رقم الجوال</label>
+            <input type="tel" id="guaPhone" class="num-field" dir="ltr" inputmode="tel" maxlength="11"
+                   placeholder="05xxxxxxxx" autocomplete="tel" aria-describedby="errGuaPhone">
+            <p class="field-error" id="errGuaPhone" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field">
+            <label for="guaPhone2">رقم جوال آخر</label>
+            <input type="tel" id="guaPhone2" class="num-field" dir="ltr" inputmode="tel" maxlength="11"
+                   placeholder="اختياري — رقم مختلف عن الأول" aria-describedby="errGuaPhone2">
+            <p class="field-error" id="errGuaPhone2" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <label class="check-row align-start" for="agreeTerms">
+            <input type="checkbox" id="agreeTerms" aria-describedby="errAgree">
+            <span>أوافق على <a href="#" class="demo-link">الشروط والأحكام</a> و<a href="#" class="demo-link">سياسة الخصوصية</a></span>
+          </label>
+          <p class="field-error" id="errAgree" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+
+          <button type="submit" class="btn-primary" id="registerSubmit">
+            <svg class="spinner" aria-hidden="true" hidden><circle cx="12" cy="12" r="9"/></svg>
+            <span class="btn-label">تسجيل البيانات</span>
+            <svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          </button>
+        </form>
+      </section>
+
+    </section>
+
+    <p class="page-foot-note">
+      <svg aria-hidden="true"><use href="#i-lock"/></svg>
+      <span>نسخة تجريبية: تُحفظ بياناتك محليًا على هذا الجهاز فقط ولا تُرسل إلى أي خادم.</span>
+      <button type="button" id="helpBtn" class="text-link">تحتاج مساعدة؟</button>
+      <button type="button" id="adminLink" class="text-link">لوحة الإدارة</button>
+    </p>
+  </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- ====================  لوحة التحكم  ======================== -->
+<!-- ============================================================ -->
+<!-- ============================================================ -->
+<!-- ====================  بوابة دخول الإدارة  ================== -->
+<!-- ============================================================ -->
+<div id="adminGateView" hidden>
+  <main class="container auth-container">
+    <header class="page-header">
+      <span class="badge"><img class="badge-logo-img" src="assets/logo.jpg" alt="" width="56" height="56">لوحة الإدارة</span>
+      <p class="page-title">دخول الإدارة</p>
+      <p class="page-sub">هذه المنطقة مقيّدة ببيانات دخول الإدارة فقط، وتتيح عرض جميع المسجلين وتصدير بياناتهم.</p>
+    </header>
+    <section class="card" aria-label="تسجيل دخول الإدارة">
+      <button type="button" class="back-btn" id="adminBackBtn">
+        <svg aria-hidden="true"><use href="#i-arrow-right"/></svg><span>العودة</span>
+      </button>
+      <h2 class="card-title">تسجيل دخول الإدارة</h2>
+      <p class="card-hint">أدخل اسم مستخدم الإدارة وكلمة المرور للوصول إلى لوحة إدارة المسجلين.</p>
+      <div class="alert alert-error" id="adminAlert" role="alert" hidden>
+        <svg class="alert-icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div><strong id="adminAlertTitle"></strong><p id="adminAlertText"></p></div>
+      </div>
+      <form id="adminForm" novalidate>
+        <div class="field">
+          <label for="adminUsername">اسم مستخدم الإدارة</label>
+          <input type="text" id="adminUsername" dir="ltr" autocomplete="username" spellcheck="false"
+                 placeholder="اسم مستخدم الإدارة" aria-describedby="errAdminUsername">
+          <p class="field-error" id="errAdminUsername" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+        <div class="field">
+          <label for="adminPassword">كلمة مرور الإدارة</label>
+          <div class="input-wrap">
+            <input type="password" id="adminPassword" class="password-input" dir="ltr" autocomplete="current-password"
+                   placeholder="••••••••" aria-describedby="errAdminPassword capsAdmin">
+            <button type="button" class="eye-btn" id="adminPwToggle" aria-label="إظهار كلمة المرور" aria-pressed="false">
+              <svg class="icon-eye" aria-hidden="true"><use href="#i-eye"/></svg>
+              <svg class="icon-eye-off" aria-hidden="true" hidden><use href="#i-eye-off"/></svg>
+            </button>
+          </div>
+          <p class="caps-warning" id="capsAdmin" hidden>
+            <svg aria-hidden="true"><use href="#i-info"/></svg><span>مفتاح Caps Lock مفعّل. تأكد من حالة الأحرف.</span>
+          </p>
+          <p class="field-error" id="errAdminPassword" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+        <button type="submit" class="btn-primary" id="adminSubmit">
+          <svg class="spinner" aria-hidden="true" hidden><circle cx="12" cy="12" r="9"/></svg>
+          <span class="btn-label">دخول لوحة الإدارة</span>
+          <svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </button>
+      </form>
+      <p class="terms-note">بوابة تجريبية محلية: في الإنتاج الحقيقي تُتحقق بيانات الإدارة على الخادم وبصلاحيات وهمية (RBAC) وسجلّ تدقيق.</p>
+    </section>
+    <p class="page-foot-note">© 2026 وَصْل. نسخة العرض التجريبي 1.0</p>
+  </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- ====================  لوحة الإدارة  ======================== -->
+<!-- ============================================================ -->
+<div id="adminView" hidden>
+  <main class="container dash-container">
+    <header class="page-header">
+      <span class="badge"><img class="badge-logo-img" src="assets/logo.jpg" alt="" width="56" height="56">لوحة الإدارة</span>
+      <h1 class="page-title">إدارة المسجلين</h1>
+      <p class="page-sub">جميع سجلات الطلاب وأولياء الأمور المسجلين من نموذج التسجيل، مع إمكانية البحث والحذف والتصدير.</p>
+    </header>
+
+    <section class="card panel" aria-labelledby="adminStatsTitle">
+      <h2 class="card-title-sm" id="adminStatsTitle">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>نظرة عامة وتصدير البيانات
+      </h2>
+      <div class="stats-row">
+        <div class="stat-item"><span class="stat-num" id="statTotal">0</span><span class="stat-label">إجمالي المسجلين</span></div>
+        <div class="stat-item"><span class="stat-num" id="statComplete">0</span><span class="stat-label">سجلات مكتملة البيانات</span></div>
+        <div class="stat-item"><span class="stat-num" id="statToday">0</span><span class="stat-label">تسجيلات اليوم</span></div>
+      </div>
+      <div class="admin-toolbar">
+        <div class="field admin-search">
+          <label for="adminSearch">بحث في السجل</label>
+          <input type="text" id="adminSearch" placeholder="ابحث بالاسم أو البريد أو رقم الهوية أو الجوال أو الصف…">
+        </div>
+        <div class="export-actions">
+          <button type="button" class="btn-primary" id="exportBtn">
+            <svg aria-hidden="true" style="width:20px;height:20px"><use href="#i-download"/></svg>
+            <span>تصدير Excel</span>
+          </button>
+          <button type="button" class="btn-ghost" id="exportCsvBtn">
+            <svg aria-hidden="true"><use href="#i-download"/></svg><span>تصدير CSV</span>
+          </button>
+        </div>
+      </div>
+      <p class="panel-note">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <span id="adminCountText">—</span>
+      </p>
+    </section>
+
+    <section class="card panel" aria-labelledby="adminTableTitle">
+      <h2 class="card-title-sm" id="adminTableTitle">
+        <svg aria-hidden="true"><use href="#i-user"/></svg>سجل المسجلين
+      </h2>
+      <div class="table-wrap">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th scope="col">م</th>
+              <th scope="col">ولي الأمر</th>
+              <th scope="col">بريد ولي الأمر</th>
+              <th scope="col">اسم الطالب</th>
+              <th scope="col">رقم هوية الطالبة</th>
+              <th scope="col">الصف</th>
+              <th scope="col">رقم الجوال</th>
+              <th scope="col">تاريخ التسجيل</th>
+              <th scope="col">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="adminTbody"></tbody>
+        </table>
+      </div>
+      <p class="panel-note">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <span>البيانات المعروضة محفوظة محليًا في متصفح هذا الجهاز فقط (localStorage). في النسخة الإنتاجية تُجلب من قاعدة بيانات الخادم، ولا يراها إلا حساب إداري مخوّل.</span>
+      </p>
+      <div class="session-actions">
+        <button type="button" class="btn-ghost" id="adminLogoutBtn">
+          <svg aria-hidden="true"><use href="#i-logout"/></svg><span>تسجيل الخروج من الإدارة</span>
+        </button>
+      </div>
+    </section>
+
+    <p class="page-foot-note">© 2026 وَصْل. لوحة إدارة تجريبية — الوصول مقيد بحساب الإدارة فقط.</p>
+  </main>
+</div>
+
+<div id="dashboardView" hidden>
+  <main class="container dash-container">
+    <header class="page-header">
+      <span class="badge">
+        <img class="badge-logo-img" src="assets/logo.jpg" alt="" width="56" height="56">
+        لوحة التحكم الشخصية
+      </span>
+      <h1 class="page-title" id="dashGreeting">أهلاً بك</h1>
+      <p class="page-sub" id="dashSub">أنت مسجّل الآن بحسابك. يمكنك إنهاء الجلسة أو حذف الحساب من لوحة «إدارة الحساب».</p>
+      <p class="dash-date">
+        <svg aria-hidden="true"><use href="#i-clock"/></svg>
+        <span id="dashDate"></span>
+      </p>
+    </header>
+
+    <nav class="steps" aria-label="خطوات الاستخدام">
+      <div class="step-item is-done">
+        <span class="step-num" aria-hidden="true"><span class="step-num-value">1</span><svg class="step-check" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="step-label">نموذج بيانات الطالب</span>
+      </div>
+      <div class="step-item is-active" aria-current="step">
+        <span class="step-num" aria-hidden="true"><span class="step-num-value">2</span><svg class="step-check" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="step-label">لوحة التحكم</span>
+      </div>
+    </nav>
+
+    <div class="user-bar card">
+      <span class="avatar" id="avatarChip" aria-hidden="true">س</span>
+      <span class="chip-text">
+        <span class="chip-name" id="chipName"></span>
+        <span class="chip-email" id="chipEmail" dir="ltr"></span>
+      </span>
+      <button type="button" class="btn-ghost logout-btn">
+        <svg aria-hidden="true"><use href="#i-logout"/></svg><span>تسجيل الخروج</span>
+      </button>
+    </div>
+
+    <div class="dash-grid">
+      <section class="card panel" aria-labelledby="infoTitle">
+        <h2 class="card-title-sm" id="infoTitle">
+          <svg aria-hidden="true"><use href="#i-user"/></svg>بيانات الحساب
+        </h2>
+        <dl class="info-list">
+          <div><dt>الاسم الكامل</dt><dd id="infoName"></dd></div>
+          <div><dt>البريد الإلكتروني</dt><dd id="infoEmail" dir="ltr"></dd></div>
+          <div><dt>تاريخ إنشاء الحساب</dt><dd id="infoCreated"></dd></div>
+          <div><dt>طريقة الدخول</dt><dd id="infoProvider"></dd></div>
+          <div><dt>صلاحية الجلسة الحالية</dt><dd id="infoSessionExpiry"></dd></div>
+        </dl>
+        <p class="panel-note">
+          <svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span>تُخزَّن هذه البيانات في متصفحك فقط (localStorage) لأن هذا عرض تجريبي دون خادم حقيقي.</span>
+        </p>
+      </section>
+
+      <section class="card panel" aria-labelledby="accountTitle">
+        <h2 class="card-title-sm" id="accountTitle">
+          <svg aria-hidden="true"><use href="#i-logout"/></svg>إدارة الحساب
+        </h2>
+        <p class="panel-note" style="margin-top:0">
+          <svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span>أُنشئ هذا الحساب من نموذج تسجيل بيانات الطالب دون كلمة مرور. يمكنك إنهاء الجلسة، أو حذف الحساب وجميع بياناته من هذا المتصفح نهائيًا.</span>
+        </p>
+        <div class="session-actions">
+          <button type="button" class="btn-ghost admin-open-btn">
+            <svg aria-hidden="true"><use href="#i-shield"/></svg><span>فتح لوحة الإدارة</span>
+          </button>
+          <button type="button" class="btn-ghost logout-btn">
+            <svg aria-hidden="true"><use href="#i-logout"/></svg><span>إنهاء الجلسة وتسجيل الخروج</span>
+          </button>
+          <div class="danger-zone">
+            <button type="button" class="btn-danger-ghost" id="deleteBtn">
+              <svg aria-hidden="true"><use href="#i-trash"/></svg><span>حذف حسابي نهائيًا</span>
+            </button>
+            <div class="confirm-box" id="deleteConfirmBox" role="group" aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmText" hidden>
+              <strong id="deleteConfirmTitle">هل أنت متأكد من حذف الحساب؟</strong>
+              <p id="deleteConfirmText">سيُحذف حسابك وجميع بياناته من هذا المتصفح نهائيًا ولا يمكن التراجع. للإلغاء اضغط «إبقاء الحساب».</p>
+              <div class="confirm-actions">
+                <button type="button" class="btn-danger-solid" id="deleteConfirmBtn">نعم، احذف حسابي نهائيًا</button>
+                <button type="button" class="btn-ghost" id="deleteCancelBtn">إبقاء الحساب</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <section class="card panel" aria-labelledby="studentTitle">
+      <h2 class="card-title-sm" id="studentTitle">
+        <svg aria-hidden="true"><use href="#i-user"/></svg>بيانات الطالب وولي الأمر
+      </h2>
+      <div id="sumEmpty" class="empty-state">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <p>لم تُستكمل بيانات الطالب وولي الأمر بعد. تظهر هنا كاملة بعد تعبئة نموذج «نموذج تحديث وتسجيل بيانات الطالب».</p>
+      </div>
+      <div id="sumContent" hidden>
+        <div class="sum-grid">
+          <div>
+            <h3 class="sum-sub">بيانات الطالب</h3>
+            <dl class="info-list">
+              <div><dt>اسم الطالب</dt><dd id="sumStuName"></dd></div>
+              <div><dt>رقم هوية الطالبة</dt><dd id="sumStuId" dir="ltr"></dd></div>
+              <div><dt>تاريخ ميلاد الطالب</dt><dd id="sumStuDob"></dd></div>
+              <div><dt>الصف</dt><dd id="sumStuGrade"></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 class="sum-sub">بيانات ولي الأمر</h3>
+            <dl class="info-list">
+              <div><dt>اسم ولي الأمر</dt><dd id="sumGuaName"></dd></div>
+              <div><dt>رقم هوية ولي الأمر</dt><dd id="sumGuaId" dir="ltr"></dd></div>
+              <div><dt>تاريخ ميلاد ولي الأمر</dt><dd id="sumGuaDob"></dd></div>
+              <div><dt>البريد الإلكتروني</dt><dd id="sumGuaEmail" dir="ltr"></dd></div>
+              <div><dt>رقم الجوال</dt><dd id="sumGuaPhone" dir="ltr"></dd></div>
+              <div id="sumGuaPhone2Row"><dt>رقم جوال آخر</dt><dd id="sumGuaPhone2" dir="ltr"></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="page-foot-note">© 2026 وَصْل. نسخة العرض التجريبي 1.0</p>
+  </main>
+</div>
+
+<!-- إشعار عائم -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast-icon" id="toastIconWrap"><svg aria-hidden="true"><use id="toastIcon" href="#i-check"/></svg></span>
+  <p id="toastText"></p>
+  <button type="button" class="toast-close" id="toastClose" aria-label="إغلاق الإشعار">
+    <svg aria-hidden="true"><use href="#i-x"/></svg>
+  </button>
+</div>
+
+<script src="app.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
